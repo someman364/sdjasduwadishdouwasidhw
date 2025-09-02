@@ -1,0 +1,1198 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "📢Universal Scripts📢",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Universal Hub",
+   LoadingSubtitle = "by Lucas_cubing10",
+   ShowText = "Rayfield", -- for mobile users to unhide rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "znc13hub"
+   },
+
+   Discord = {
+      Enabled = true, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "QsFuTYYbRf", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = false, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Hello"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+
+local MainTab = Window:CreateTab("🏠Home", nil) -- Title, Image
+local MainSection = MainTab:CreateSection("Main")
+
+Rayfield:Notify({
+   Title = "Loaded!",
+   Content = "The gui has loaded!",
+   Duration = 6.5,
+   Image = nil,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "Infinite Jump",
+   Callback = function()
+        --[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+local InfiniteJumpEnabled = true
+game:GetService("UserInputService").JumpRequest:connect(function()
+	if InfiniteJumpEnabled then
+		game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
+	end
+end)
+   end,
+})
+
+local Slider = MainTab:CreateSlider({
+   Name = "Walkspeed Slider",
+   Range = {0, 300},
+   Increment = 1,
+   Suffix = "Speed",
+   CurrentValue = 16,
+   Flag = "Slider1", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
+   Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (Value)
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "c00lgui",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MiRw3b/c00lgui-v3rx/main/c00lguiv3rx.lua"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "Shaders",
+   Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/randomstring0/pshade-ultimate/refs/heads/main/src/cd.lua'))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "fe parkour script r6",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/elibp/fescripts/refs/heads/main/parkour"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "99 nights in a forest script",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua", true))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "free fe r15 emotes",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Gazer-Ha/Free-emote/refs/heads/main/Delta%20mad%20stuffs"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "op brookhaven script",
+   Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/TheDarkoneMarcillisePex/TheDarkonesGUI/main/The%20Free%20Darkone%20GUI'))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "backflip and frontflip script (z for frontflip andd x for backflip)",
+   Callback = function()
+        --[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+wait(5)
+
+--[[ Info ]]--
+
+local ver = "2.00"
+local scriptname = "feFlip"
+
+
+--[[ Keybinds ]]--
+
+local FrontflipKey = Enum.KeyCode.Z
+local BackflipKey = Enum.KeyCode.X
+local AirjumpKey = Enum.KeyCode.C
+
+
+--[[ Dependencies ]]--
+
+local ca = game:GetService("ContextActionService")
+local zeezy = game:GetService("Players").LocalPlayer
+local h = 0.0174533
+local antigrav
+
+
+--[[ Functions ]]--
+
+function zeezyFrontflip(act,inp,obj)
+	if inp == Enum.UserInputState.Begin then
+		zeezy.Character.Humanoid:ChangeState("Jumping")
+		wait()
+		zeezy.Character.Humanoid.Sit = true
+		for i = 1,360 do 
+			delay(i/720,function()
+			zeezy.Character.Humanoid.Sit = true
+				zeezy.Character.HumanoidRootPart.CFrame = zeezy.Character.HumanoidRootPart.CFrame * CFrame.Angles(-h,0,0)
+			end)
+		end
+		wait(0.55)
+		zeezy.Character.Humanoid.Sit = false
+	end
+end
+
+function zeezyBackflip(act,inp,obj)
+	if inp == Enum.UserInputState.Begin then
+		zeezy.Character.Humanoid:ChangeState("Jumping")
+		wait()
+		zeezy.Character.Humanoid.Sit = true
+		for i = 1,360 do
+			delay(i/720,function()
+			zeezy.Character.Humanoid.Sit = true
+				zeezy.Character.HumanoidRootPart.CFrame = zeezy.Character.HumanoidRootPart.CFrame * CFrame.Angles(h,0,0)
+			end)
+		end
+		wait(0.55)
+		zeezy.Character.Humanoid.Sit = false
+	end
+end
+
+function zeezyAirjump(act,inp,obj)
+	if inp == Enum.UserInputState.Begin then
+		zeezy.Character:FindFirstChildOfClass'Humanoid':ChangeState("Seated")
+		wait()
+		zeezy.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")	
+	end
+end
+
+
+--[[ Binds ]]--
+
+ca:BindAction("zeezyFrontflip",zeezyFrontflip,false,FrontflipKey)
+ca:BindAction("zeezyBackflip",zeezyBackflip,false,BackflipKey)
+ca:BindAction("zeezyAirjump",zeezyAirjump,false,AirjumpKey)
+
+--[[ Load Message ]]--
+
+print(scriptname .. " " .. ver .. " loaded successfully")
+print("made by Zeezy#7203")
+
+local notifSound = Instance.new("Sound",workspace)
+notifSound.PlaybackSpeed = 1.5
+notifSound.Volume = 0.15
+notifSound.SoundId = "rbxassetid://170765130"
+notifSound.PlayOnRemove = true
+notifSound:Destroy()
+game.StarterGui:SetCore("SendNotification", {Title = "feFlip", Text = "feFlip loaded successfully!", Icon = "rbxassetid://505845268", Duration = 5, Button1 = "Okay"})
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "fe fake wallhop script",
+   Callback = function()
+         loadstring(game:HttpGet('https://raw.githubusercontent.com/ScpGuest666/Random-Roblox-script/refs/heads/main/Roblox%20WallHop%20V3%20script'))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "egor script",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Egor-Fe-Gui-50318"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "zero gravity",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Zero-Gravity-28484"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "lalol hub (backdoor scaner)",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/its-LALOL/LALOL-Hub/main/Backdoor-Scanner/script"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "super ring script",
+   Callback = function()
+        local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local SoundService = game:GetService("SoundService")
+local StarterGui = game:GetService("StarterGui")
+local HttpService = game:GetService("HttpService")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Sound Effects
+local function playSound(soundId)
+    local sound = Instance.new("Sound")
+    sound.SoundId = "rbxassetid://" .. soundId
+    sound.Parent = SoundService
+    sound:Play()
+    sound.Ended:Connect(function()
+        sound:Destroy()
+    end)
+end
+
+-- Play initial sound
+playSound("2865227271")
+
+-- GUI Creation
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SuperRingPartsGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 300, 0, 500)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -250)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+-- Make the GUI round
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 20)
+UICorner.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Position = UDim2.new(0, 0, 0, 0)
+Title.Text = "Super Ring Parts V6 by lukas"
+Title.TextColor3 = Color3.fromRGB(0, 0, 0)
+Title.BackgroundColor3 = Color3.fromRGB(0, 204, 204)
+Title.Font = Enum.Font.Fondamento
+Title.TextSize = 22
+Title.Parent = MainFrame
+
+-- Round the title
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 20)
+TitleCorner.Parent = Title
+
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Size = UDim2.new(0.8, 0, 0, 40)
+ToggleButton.Position = UDim2.new(0.1, 0, 0.1, 0)
+ToggleButton.Text = "Ring Off"
+ToggleButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+ToggleButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+ToggleButton.Font = Enum.Font.Fondamento
+ToggleButton.TextSize = 18
+ToggleButton.Parent = MainFrame
+
+-- Round the toggle button
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 10)
+ToggleCorner.Parent = ToggleButton
+
+-- Configuration table
+local config = {
+    radius = 50,
+    height = 100,
+    rotationSpeed = 10,
+    attractionStrength = 1000,
+}
+
+-- Save and load functions
+local function saveConfig()
+    local configStr = HttpService:JSONEncode(config)
+    writefile("SuperRingPartsConfig.txt", configStr)
+end
+
+local function loadConfig()
+    if isfile("SuperRingPartsConfig.txt") then
+        local configStr = readfile("SuperRingPartsConfig.txt")
+        config = HttpService:JSONDecode(configStr)
+    end
+end
+
+loadConfig()
+
+-- Function to create control buttons and textboxes
+local function createControl(name, positionY, color, labelText, defaultValue, callback)
+    local DecreaseButton = Instance.new("TextButton")
+    DecreaseButton.Size = UDim2.new(0.2, 0, 0, 40)
+    DecreaseButton.Position = UDim2.new(0.1, 0, positionY, 0)
+    DecreaseButton.Text = "-"
+    DecreaseButton.BackgroundColor3 = color
+    DecreaseButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+    DecreaseButton.Font = Enum.Font.Fondamento
+    DecreaseButton.TextSize = 18
+    DecreaseButton.Parent = MainFrame
+
+    local IncreaseButton = Instance.new("TextButton")
+    IncreaseButton.Size = UDim2.new(0.2, 0, 0, 40)
+    IncreaseButton.Position = UDim2.new(0.7, 0, positionY, 0)
+    IncreaseButton.Text = "+"
+    IncreaseButton.BackgroundColor3 = color
+    IncreaseButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+    IncreaseButton.Font = Enum.Font.Fondamento
+    IncreaseButton.TextSize = 18
+    IncreaseButton.Parent = MainFrame
+
+    local Display = Instance.new("TextLabel")
+    Display.Size = UDim2.new(0.4, 0, 0, 40)
+    Display.Position = UDim2.new(0.3, 0, positionY, 0)
+    Display.Text = labelText .. ": " .. defaultValue
+    Display.BackgroundColor3 = Color3.fromRGB(255, 153, 51)
+    Display.TextColor3 = Color3.fromRGB(0, 0, 0)
+    Display.Font = Enum.Font.Fondamento
+    Display.TextSize = 18
+    Display.Parent = MainFrame
+
+    -- Add TextBox for input
+    local TextBox = Instance.new("TextBox")
+    TextBox.Size = UDim2.new(0.8, 0, 0, 35)
+    TextBox.Position = UDim2.new(0.1, 0, positionY + 0.1, 0)
+    TextBox.PlaceholderText = "Enter " .. labelText
+    TextBox.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+    TextBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+    TextBox.Font = Enum.Font.Fondamento
+    TextBox.TextSize = 18
+    TextBox.Parent = MainFrame
+
+    local TextBoxCorner = Instance.new("UICorner")
+    TextBoxCorner.CornerRadius = UDim.new(0, 10)
+    TextBoxCorner.Parent = TextBox
+
+    DecreaseButton.MouseButton1Click:Connect(function()
+        local value = tonumber(Display.Text:match("%d+"))
+        value = math.max(0, value - 10)
+        Display.Text = labelText .. ": " .. value
+        callback(value)
+        playSound("12221967")
+        saveConfig()
+    end)
+
+    IncreaseButton.MouseButton1Click:Connect(function()
+        local value = tonumber(Display.Text:match("%d+"))
+        value = math.min(10000, value + 10)
+        Display.Text = labelText .. ": " .. value
+        callback(value)
+        playSound("12221967")
+        saveConfig()
+    end)
+
+    TextBox.FocusLost:Connect(function(enterPressed)
+        if enterPressed then
+            local newValue = tonumber(TextBox.Text)
+            if newValue then
+                newValue = math.clamp(newValue, 0, 10000)
+                Display.Text = labelText .. ": " .. newValue
+                TextBox.Text = ""
+                callback(newValue)
+                playSound("12221967")
+                saveConfig()
+            else
+                TextBox.Text = ""
+            end
+        end
+    end)
+end
+
+createControl("Radius", 0.2, Color3.fromRGB(153, 153, 0), "Radius", config.radius, function(value)
+    config.radius = value
+    saveConfig()
+end)
+
+createControl("Height", 0.4, Color3.fromRGB(153, 0, 153), "Height", config.height, function(value)
+    config.height = value
+    saveConfig()
+end)
+
+createControl("RotationSpeed", 0.6, Color3.fromRGB(0, 153, 153), "Rotation Speed", config.rotationSpeed, function(value)
+    config.rotationSpeed = value
+    saveConfig()
+end)
+
+createControl("AttractionStrength", 0.8, Color3.fromRGB(153, 0, 0), "Attraction Strength", config.attractionStrength, function(value)
+    config.attractionStrength = value
+    saveConfig()
+end)
+
+-- Add minimize button
+local MinimizeButton = Instance.new("TextButton")
+MinimizeButton.Size = UDim2.new(0, 30, 0, 30)
+MinimizeButton.Position = UDim2.new(1, -35, 0, 5)
+MinimizeButton.Text = "-"
+MinimizeButton.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+MinimizeButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+MinimizeButton.Font = Enum.Font.Fondamento
+MinimizeButton.TextSize = 15
+MinimizeButton.Parent = MainFrame
+
+-- Round the minimize button
+local MinimizeCorner = Instance.new("UICorner")
+MinimizeCorner.CornerRadius = UDim.new(0, 15)
+MinimizeCorner.Parent = MinimizeButton
+
+-- Minimize functionality
+local minimized = false
+MinimizeButton.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    if minimized then
+        MainFrame:TweenSize(UDim2.new(0, 300, 0, 40), "Out", "Quad", 0.3, true)
+        MinimizeButton.Text = "+"
+        for _, child in pairs(MainFrame:GetChildren()) do
+            if child:IsA("GuiObject") and child ~= Title and child ~= MinimizeButton then
+                child.Visible = false
+            end
+        end
+    else
+        MainFrame:TweenSize(UDim2.new(0, 300, 0, 500), "Out", "Quad", 0.3, true)
+        MinimizeButton.Text = "-"
+        for _, child in pairs(MainFrame:GetChildren()) do
+            if child:IsA("GuiObject") then
+                child.Visible = true
+            end
+        end
+    end
+    playSound("12221967")
+end)
+
+-- Make GUI draggable
+local dragging
+local dragInput
+local dragStart
+local startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+MainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+MainFrame.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        update(input)
+    end
+end)
+
+-- Ring Parts Claim
+local Workspace = game:GetService("Workspace")
+
+local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+
+local Folder = Instance.new("Folder", Workspace)
+local Part = Instance.new("Part", Folder)
+local Attachment1 = Instance.new("Attachment", Part)
+Part.Anchored = true
+Part.CanCollide = false
+Part.Transparency = 1
+
+if not getgenv().Network then
+    getgenv().Network = {
+        BaseParts = {},
+        Velocity = Vector3.new(14.46262424, 14.46262424, 14.46262424)
+    }
+
+    Network.RetainPart = function(Part)
+        if typeof(Part) == "Instance" and Part:IsA("BasePart") and Part:IsDescendantOf(Workspace) then
+            table.insert(Network.BaseParts, Part)
+            Part.CustomPhysicalProperties = PhysicalProperties.new(0, 0, 0, 0, 0)
+            Part.CanCollide = false
+        end
+    end
+
+    local function EnablePartControl()
+        LocalPlayer.ReplicationFocus = Workspace
+        RunService.Heartbeat:Connect(function()
+            sethiddenproperty(LocalPlayer, "SimulationRadius", math.huge)
+            for _, Part in pairs(Network.BaseParts) do
+                if Part:IsDescendantOf(Workspace) then
+                    Part.Velocity = Network.Velocity
+                end
+            end
+        end)
+    end
+
+    EnablePartControl()
+end
+
+local function ForcePart(v)
+    if v:IsA("Part") and not v.Anchored and not v.Parent:FindFirstChild("Humanoid") and not v.Parent:FindFirstChild("Head") and v.Name ~= "Handle" then
+        for _, x in next, v:GetChildren() do
+            if x:IsA("BodyAngularVelocity") or x:IsA("BodyForce") or x:IsA("BodyGyro") or x:IsA("BodyPosition") or x:IsA("BodyThrust") or x:IsA("BodyVelocity") or x:IsA("RocketPropulsion") then
+                x:Destroy()
+            end
+        end
+        if v:FindFirstChild("Attachment") then
+            v:FindFirstChild("Attachment"):Destroy()
+        end
+        if v:FindFirstChild("AlignPosition") then
+            v:FindFirstChild("AlignPosition"):Destroy()
+        end
+        if v:FindFirstChild("Torque") then
+            v:FindFirstChild("Torque"):Destroy()
+        end
+        v.CanCollide = false
+        local Torque = Instance.new("Torque", v)
+        Torque.Torque = Vector3.new(100000, 100000, 100000)
+        local AlignPosition = Instance.new("AlignPosition", v)
+        local Attachment2 = Instance.new("Attachment", v)
+        Torque.Attachment0 = Attachment2
+        AlignPosition.MaxForce = 9999999999999999999999999999999
+        AlignPosition.MaxVelocity = math.huge
+        AlignPosition.Responsiveness = 200
+        AlignPosition.Attachment0 = Attachment2
+        AlignPosition.Attachment1 = Attachment1
+    end
+end
+
+-- Edits
+local ringPartsEnabled = false
+
+local function RetainPart(Part)
+    if Part:IsA("BasePart") and not Part.Anchored and Part:IsDescendantOf(workspace) then
+        if Part.Parent == LocalPlayer.Character or Part:IsDescendantOf(LocalPlayer.Character) then
+            return false
+        end
+
+        Part.CustomPhysicalProperties = PhysicalProperties.new(0, 0, 0, 0, 0)
+        Part.CanCollide = false
+        return true
+    end
+    return false
+end
+
+local parts = {}
+local function addPart(part)
+    if RetainPart(part) then
+        if not table.find(parts, part) then
+            table.insert(parts, part)
+        end
+    end
+end
+
+local function removePart(part)
+    local index = table.find(parts, part)
+    if index then
+        table.remove(parts, index)
+    end
+end
+
+for _, part in pairs(workspace:GetDescendants()) do
+    addPart(part)
+end
+
+workspace.DescendantAdded:Connect(addPart)
+workspace.DescendantRemoving:Connect(removePart)
+
+RunService.Heartbeat:Connect(function()
+    if not ringPartsEnabled then return end
+    
+    local humanoidRootPart = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    if humanoidRootPart then
+        local tornadoCenter = humanoidRootPart.Position
+        for _, part in pairs(parts) do
+            if part.Parent and not part.Anchored then
+                local pos = part.Position
+                local distance = (Vector3.new(pos.X, tornadoCenter.Y, pos.Z) - tornadoCenter).Magnitude
+                local angle = math.atan2(pos.Z - tornadoCenter.Z, pos.X - tornadoCenter.X)
+                local newAngle = angle + math.rad(config.rotationSpeed)
+                local targetPos = Vector3.new(
+                    tornadoCenter.X + math.cos(newAngle) * math.min(config.radius, distance),
+                    tornadoCenter.Y + (config.height * (math.abs(math.sin((pos.Y - tornadoCenter.Y) / config.height)))),
+                    tornadoCenter.Z + math.sin(newAngle) * math.min(config.radius, distance)
+                )
+                local directionToTarget = (targetPos - part.Position).unit
+                part.Velocity = directionToTarget * config.attractionStrength
+            end
+        end
+    end
+end)
+
+-- Button functionality
+ToggleButton.MouseButton1Click:Connect(function()
+    ringPartsEnabled = not ringPartsEnabled
+    ToggleButton.Text = ringPartsEnabled and "Tornado On" or "Tornado Off"
+    ToggleButton.BackgroundColor3 = ringPartsEnabled and Color3.fromRGB(50, 205, 50) or Color3.fromRGB(160, 82, 45)
+    playSound("12221967")
+end)
+
+-- Get player thumbnail
+local userId = Players:GetUserIdFromNameAsync("Robloxlukasgames")
+local thumbType = Enum.ThumbnailType.HeadShot
+local thumbSize = Enum.ThumbnailSize.Size420x420
+local content, isReady = Players:GetUserThumbnailAsync(userId, thumbType, thumbSize)
+
+StarterGui:SetCore("SendNotification", {
+    Title = "Hey",
+    Text = "Enjoy the Script!",
+    Icon = content,
+    Duration = 5
+})
+
+StarterGui:SetCore("SendNotification", {
+    Title = "TIPS",
+    Text = "Click Textbox To edit Any of them",
+    Icon = content,
+    Duration = 5
+})
+
+StarterGui:SetCore("SendNotification", {
+    Title = "Credits",
+    Text = "On scriptblox!",
+    Icon = content,
+    Duration = 5
+})
+
+
+-- Rainbow Background Effect
+local hue = 0
+RunService.Heartbeat:Connect(function()
+    hue = (hue + 0.01) % 1
+    MainFrame.BackgroundColor3 = Color3.fromHSV(hue, 1, 1)
+end)
+
+-- Rainbow TextLabel
+local textHue = 0
+RunService.Heartbeat:Connect(function()
+    textHue = (textHue + 0.01) % 1
+    Title.TextColor3 = Color3.fromHSV(textHue, 1, 1)
+end)
+
+
+-- fly gui
+
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "Fly gui"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,0,255)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(1,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "Fly Gui"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+loadstring(game:HttpGet('https://pastebin.com/raw/YSL3xKYU'))()
+end)
+
+-- no fall damage
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "no fall damage"
+TextButton1.BackgroundColor3 = Color3.fromRGB(255,0,0)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.9,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "No fall Damage"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+-- No Fall Damage by Pio (Discord: piomanly or ID: 311397526399877122) --
+local runsvc = game:GetService("RunService")
+local heartbeat = runsvc.Heartbeat
+local rstepped = runsvc.RenderStepped
+
+local lp = game.Players.LocalPlayer
+
+local novel = Vector3.zero
+
+local function nofalldamage(chr)
+    local root = chr:WaitForChild("HumanoidRootPart")
+    
+    if root then
+        local con
+        con = heartbeat:Connect(function()
+            if not root.Parent then
+                con:Disconnect()
+            end
+            
+            local oldvel = root.AssemblyLinearVelocity
+            root.AssemblyLinearVelocity = novel
+            
+            rstepped:Wait()
+            root.AssemblyLinearVelocity = oldvel
+        end)
+    end
+end
+
+nofalldamage(lp.Character)
+    lp.CharacterAdded:Connect(nofalldamage)
+end)
+
+-- noclip
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "noclip"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,0,0)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.8,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "Noclip"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+local Noclip = nil
+local Clip = nil
+
+function noclip()
+	Clip = false
+	local function Nocl()
+		if Clip == false and game.Players.LocalPlayer.Character ~= nil then
+			for _,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+				if v:IsA('BasePart') and v.CanCollide and v.Name ~= floatName then
+					v.CanCollide = false
+				end
+			end
+		end
+		wait(0.21) -- basic optimization
+	end
+	Noclip = game:GetService('RunService').Stepped:Connect(Nocl)
+end
+
+function clip()
+	if Noclip then Noclip:Disconnect() end
+	Clip = true
+end
+
+noclip() -- to toggle noclip() and clip()
+end)
+
+-- Inf jump
+
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "Inf jump"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,255,0)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.7,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "Inf jump"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+local InfiniteJumpEnabled = true game:GetService("UserInputService").JumpRequest:connect(function() 	if InfiniteJumpEnabled then 		game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping") 	end end)
+end)
+
+-- Inf yield
+
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "Inf yield"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,255,255)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.6,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "Inf yield"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+end)
+
+-- nameless admin
+
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "nameless admin"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,0,0)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.5,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "NAMELESS"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Nameless-Admin-FE-11243"))()
+end)
+
+-- fps
+
+local TextButton1 = Instance.new("TextButton") 
+TextButton1.Parent = MainFrame
+TextButton1.Name = "FPS"
+TextButton1.BackgroundColor3 = Color3.fromRGB(0,0,0)
+TextButton1.BackgroundTransparency = 0
+TextButton1.BorderSizePixel = 1
+TextButton1.BorderColor3 = Color3.fromRGB(17,17,17)
+TextButton1.Position = UDim2.new(0.4,0,1)
+TextButton1.Size = UDim2.new(0.08,0,0.1)
+TextButton1.Font = Enum.Font.Legacy
+TextButton1.TextColor3 = Color3.fromRGB(242,243,243)
+TextButton1.Text = "FPS"
+TextButton1.TextSize = 18
+TextButton1.TextScaled = true
+TextButton1.TextWrapped = true
+TextButton1.Visible = true
+TextButton1.Active = true
+
+TextButton1.MouseButton1Click:Connect(function() 
+loadstring(game:HttpGet("https://pastebin.com/raw/ySHJdZpb",true))()
+end)
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "mm2 hub",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Murder-Mystery-2-Vynixu-MM2-6344"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "infinite yield",
+   Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "dandys world hub",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Dandy's-World-ALPHA-G0bbyD0llan-DW-Reupload-34146"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "mm2 hub 2",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Murder-Mystery-2-Best-Mm-Script-33365"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "telekinesis v5",
+   Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Murder-Mystery-2-Best-Mm-Script-33365"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "ak47 script r6",
+   Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/sinret/rbxscript.com-scripts-reuploads-/main/ak47", true))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "fe polaria script",
+   Callback = function()
+        loadstring(game:HttpGet("https://pastefy.app/JmaD2ivk/raw"))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "invincile fly r6",
+   Callback = function()
+        
+local savedSpeed = 50
+
+local function gui()
+    local Players = game:GetService("Players")
+    local RunService = game:GetService("RunService")
+    local UserInputService = game:GetService("UserInputService")
+    local player = Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+    local humanoid = character:WaitForChild("Humanoid")
+    local HRP = character:WaitForChild("HumanoidRootPart")
+    local Camera = workspace.CurrentCamera
+
+    local baseSpeed = savedSpeed
+    local flySpeed = baseSpeed
+    local flying = false
+    local forwardHold = 0
+    local inputFlags = { forward = false, back = false, left = false, right = false, up = false, down = false }
+
+    local bodyVelocity = Instance.new("BodyVelocity")
+    bodyVelocity.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+
+    local bodyGyro = Instance.new("BodyGyro")
+    bodyGyro.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
+
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "FlyScreenGui"
+    screenGui.ResetOnSpawn = false
+    screenGui.Parent = player:WaitForChild("PlayerGui")
+
+    local toggleButton = Instance.new("TextButton")
+    toggleButton.Name = "ToggleFlyButton"
+    toggleButton.Text = "Fly OFF"
+    toggleButton.Size = UDim2.new(0, 100, 0, 50)
+    toggleButton.Position = UDim2.new(1, -220, 0, 10)
+    toggleButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toggleButton.Font = Enum.Font.GothamBold
+    toggleButton.TextScaled = true
+    toggleButton.BackgroundTransparency = 0.2
+    toggleButton.Parent = screenGui
+
+    local speedBox = Instance.new("TextBox")
+    speedBox.Name = "SpeedBox"
+    speedBox.Text = tostring(baseSpeed)
+    speedBox.Size = UDim2.new(0, 100, 0, 50)
+    speedBox.Position = UDim2.new(1, -110, 0, 10)
+    speedBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    speedBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    speedBox.Font = Enum.Font.GothamBold
+    speedBox.TextScaled = true
+    speedBox.BackgroundTransparency = 0.2
+    speedBox.Parent = screenGui
+
+    local function newAnim(id)
+        local anim = Instance.new("Animation")
+        anim.AnimationId = "rbxassetid://" .. id
+        return anim
+    end
+
+    local animations = {
+        forward = newAnim(90872539),
+        up = newAnim(90872539),
+        right1 = newAnim(136801964),
+        right2 = newAnim(142495255),
+        left1 = newAnim(136801964),
+        left2 = newAnim(142495255),
+        flyLow1 = newAnim(97169019),
+        flyLow2 = newAnim(282574440),
+        flyFast = newAnim(282574440),
+        back1 = newAnim(136801964),
+        back2 = newAnim(106772613),
+        back3 = newAnim(42070810),
+        back4 = newAnim(214744412),
+        down = newAnim(233322916),
+        idle1 = newAnim(97171309)
+    }
+
+    local tracks = {}
+    for name, anim in pairs(animations) do
+        tracks[name] = humanoid:LoadAnimation(anim)
+    end
+
+    local function stopAll()
+        for _, track in pairs(tracks) do
+            track:Stop()
+        end
+    end
+
+    local function startFlying()
+        flying = true
+        forwardHold = 0
+        flySpeed = baseSpeed
+        bodyVelocity.Parent = HRP
+        bodyGyro.Parent = HRP
+        humanoid.PlatformStand = true
+    end
+
+    local function stopFlying()
+        flying = false
+        bodyVelocity.Parent = nil
+        bodyGyro.Parent = nil
+        humanoid.PlatformStand = false
+        stopAll()
+    end
+
+    toggleButton.MouseButton1Click:Connect(function()
+        if flying then
+            stopFlying()
+            toggleButton.Text = "Fly OFF"
+        else
+            startFlying()
+            toggleButton.Text = "Fly ON"
+        end
+    end)
+
+    speedBox.FocusLost:Connect(function()
+        local num = tonumber(speedBox.Text)
+        if num and num > 0 then
+            baseSpeed = num
+            savedSpeed = num
+            if flying then flySpeed = baseSpeed end
+        else
+            speedBox.Text = tostring(baseSpeed)
+        end
+    end)
+
+    UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed then return end
+        if input.KeyCode == Enum.KeyCode.W then inputFlags.forward = true end
+        if input.KeyCode == Enum.KeyCode.S then inputFlags.back = true end
+        if input.KeyCode == Enum.KeyCode.A then inputFlags.left = true end
+        if input.KeyCode == Enum.KeyCode.D then inputFlags.right = true end
+        if input.KeyCode == Enum.KeyCode.E then inputFlags.up = true end
+        if input.KeyCode == Enum.KeyCode.Q then inputFlags.down = true end
+    end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.W then inputFlags.forward = false end
+        if input.KeyCode == Enum.KeyCode.S then inputFlags.back = false end
+        if input.KeyCode == Enum.KeyCode.A then inputFlags.left = false end
+        if input.KeyCode == Enum.KeyCode.D then inputFlags.right = false end
+        if input.KeyCode == Enum.KeyCode.E then inputFlags.up = false end
+        if input.KeyCode == Enum.KeyCode.Q then inputFlags.down = false end
+    end)
+
+    RunService.RenderStepped:Connect(function(dt)
+        if not flying then return end
+
+        if not inputFlags.forward then forwardHold = 0 end
+
+        local dir = Vector3.zero
+        local camCF = Camera.CFrame
+
+        if inputFlags.forward then dir += camCF.LookVector end
+        if inputFlags.back then dir -= camCF.LookVector end
+        if inputFlags.left then dir -= camCF.RightVector end
+        if inputFlags.right then dir += camCF.RightVector end
+        if inputFlags.up then dir += Vector3.yAxis end
+        if inputFlags.down then dir -= Vector3.yAxis end
+
+        if dir.Magnitude > 0 then dir = dir.Unit end
+
+        bodyVelocity.Velocity = dir * flySpeed
+        bodyGyro.CFrame = camCF
+
+        -- Animation Logic
+        if inputFlags.up then
+            if not tracks.up.IsPlaying then stopAll(); tracks.up:Play() end
+        elseif inputFlags.down then
+            if not tracks.down.IsPlaying then stopAll(); tracks.down:Play() end
+        elseif inputFlags.left then
+            if not tracks.left1.IsPlaying then
+                stopAll()
+                tracks.left1:Play(); tracks.left1.TimePosition = 2.0; tracks.left1:AdjustSpeed(0)
+                tracks.left2:Play(); tracks.left2.TimePosition = 0.5; tracks.left2:AdjustSpeed(0)
+            end
+        elseif inputFlags.right then
+            if not tracks.right1.IsPlaying then
+                stopAll()
+                tracks.right1:Play(); tracks.right1.TimePosition = 1.1; tracks.right1:AdjustSpeed(0)
+                tracks.right2:Play(); tracks.right2.TimePosition = 0.5; tracks.right2:AdjustSpeed(0)
+            end
+        elseif inputFlags.back then
+            if not tracks.back1.IsPlaying then
+                stopAll()
+                tracks.back1:Play(); tracks.back1.TimePosition = 5.3; tracks.back1:AdjustSpeed(0)
+                tracks.back2:Play(); tracks.back2:AdjustSpeed(0)
+                tracks.back3:Play(); tracks.back3.TimePosition = 0.8; tracks.back3:AdjustSpeed(0)
+                tracks.back4:Play(); tracks.back4.TimePosition = 1; tracks.back4:AdjustSpeed(0)
+            end
+        elseif inputFlags.forward then
+            forwardHold += dt
+            if forwardHold >= 3 then
+                if not tracks.flyFast.IsPlaying then
+                    stopAll()
+                    flySpeed = baseSpeed * 1.3
+                    tracks.flyFast:Play(); tracks.flyFast:AdjustSpeed(0.05)
+                end
+            else
+                if not tracks.flyLow1.IsPlaying then
+                    stopAll()
+                    flySpeed = baseSpeed
+                    tracks.flyLow1:Play()
+                    tracks.flyLow2:Play()
+                end
+            end
+        else
+            if not tracks.idle1.IsPlaying then
+                stopAll()
+                tracks.idle1:Play(); tracks.idle1:AdjustSpeed(0)
+            end
+        end
+    end)
+end
+
+gui()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "fe fake lag",
+   Callback = function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/w6PfESuz"))()
+   end,
+})
